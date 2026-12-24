@@ -31,10 +31,10 @@ describe('generateMusic', () => {
     expect(lastBar).toContain('zzzz');
   });
 
-  it('only uses notes from the selected drum kits', () => {
+  it('only uses notes from the selected drum kits and includes rests as z', () => {
     const abc = generateMusic({
       bpm: 60,
-      groups: 4,
+      groups: 20,
       mode: 'sheet',
       drumIds: ['kick'],
     });
@@ -42,6 +42,9 @@ describe('generateMusic', () => {
     // Kick maps to abc note 'F'; extract just the bar lines
     const bars = abc.split('\n').filter((line) => line.startsWith('|') && line.endsWith('|'));
     const notes = bars.join(' ').replace(/[|\s]/g, '');
-    expect(notes).toMatch(/^[Fzr]+$/);
+    expect(notes).toMatch(/^[Fz]+$/);
+    // At least one 'z' (rest) should appear somewhere — randomize with 4 groups
+    // and 5 possible patterns where 1/5 use rest
+    expect(notes).toMatch(/z/);
   });
 });

@@ -1,8 +1,11 @@
 import type { Settings } from '../types';
 import { DRUMS } from './drums';
 
-/** The five 4-quaver rhythm groups: x = note, r = rest. */
-export const PATTERNS = ['xxxx', 'rxxx', 'xrxx', 'xxrx', 'xxxr'];
+/**
+ * The five 4-quaver rhythm groups, in ABC notation:
+ * `x` = note (replaced with a random drum) and `z` = rest.
+ */
+export const PATTERNS = ['xxxx', 'zxxx', 'xzxx', 'xxzx', 'xxxz'];
 
 function randomItem<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)];
