@@ -15,7 +15,7 @@ export const DRUMS: Drum[] = [
   { id: 'crash', label: 'Crash', abc: "!style=x!A'" },
 ];
 
-export const DEFAULT_DRUM_IDS = DRUMS.map((drum) => drum.id);
+export const DEFAULT_DRUM_IDS = ['snare'];
 
 export const DEFAULT_SETTINGS: Settings = {
   bpm: 60,
