@@ -1,75 +1,62 @@
-# Nuxt Minimal Starter
+# Drum Practice App
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A drum-practice app that generates random rhythm patterns as ABC music notation, rendered as sheet music (abcjs) or as flashcards (one random group at a time).
 
-## Setup
+Patterns are selected from five 4-quaver groups (`xxxx`, `rxxx`, `xrxx`, `xxrx`, `xxxr`) where `x` = note and `r` = rest. Each note is randomised across the user-selected drum kits (Kick, Snare, High Tom, Mid Tom, Floor Tom, Hi-Hat, Ride, Crash).
 
-Make sure to install dependencies:
+## Stack
 
-```bash
-# npm
-npm install
+- **React** (Vite) + **TypeScript**
+- **MUI** (Material UI) — `sx` prop + `ThemeProvider` tokens
+- **abcjs** — sheet-music rendering
+- **vite-plugin-pwa** — PWA shell + offline caching
+- **bun** — package manager
 
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## Commands
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+bun install        # install deps (bun.lockb committed)
+bun run dev        # dev server at http://localhost:3000
+bun run build      # production build -> dist/
+bun run preview    # preview production build
+bun run test       # vitest suite
+bun run lint       # eslint
+bun run typecheck  # tsc --noEmit
+bun run format     # prettier
 ```
 
-## Production
+See `Makefile` for the full target list.
 
-Build the application for production:
+## Architecture
 
-```bash
-# npm
-npm run build
+- `src/App.tsx` — root shell: `ThemeProvider`, `CssBaseline`, `Toolbar`, and route-ish conditional render of `SheetMusic` vs `Flashcard`
+- `src/components/Toolbar.tsx` — play/pause toggle, beat display, reload button, settings popover
+- `src/components/Settings.tsx` — BPM, bars (groups), mode selector (Sheet Music / Flashcards), drum-kit checkboxes
+- `src/components/SheetMusic.tsx` — renders ABC into the `#output` div via abcjs whenever settings change (deep watch via `useEffect`)
+- `src/components/Flashcard.tsx` — one random 4-quaver group at a time; "Next" draws a fresh random group
+- `src/composables/drums.ts` — drum definitions + default settings
+- `src/composables/generateMusic.ts` — `generateMusic(settings)` returns a complete ABC string; two groups per 4/4 bar, odd counts padded with rests
+- `src/composables/drawMusic.ts` — `drawMusic(el, abc)` accepts an `HTMLElement` or selector and renders ABC into it
 
-# pnpm
-pnpm build
+## PWA
 
-# yarn
-yarn build
+The app is a PWA: `manifest.json` (name, short_name, start_url, display: standalone, theme_color, 192px & 512px icons), service worker via vite-plugin-pwa caches the shell and assets for offline use, plus `apple-mobile-web-app-*` meta tags.
 
-# bun
-bun run build
-```
+## CI / Release
 
-Locally preview production build:
+- GitHub Actions runs lint, typecheck, and tests on every PR and push to `main`.
+- `release-please` handles versioning/changelog/releases on push to `main`; publishing a release triggers deployment to Firebase Hosting (`bun run build` → `dist`).
 
-```bash
-# npm
-npm run preview
+## Deployment
 
-# pnpm
-pnpm preview
+Firebase Hosting: `firebase.json` / `.firebaserc` are configured. Deploy with `firebase deploy --only hosting` after setting `FIREBASE_TOKEN` in CI secrets.
 
-# yarn
-yarn preview
+## Standards
 
-# bun
-bun run preview
-```
+Conforms to the workspace web UI guidelines (`reference/web-ui.md`): React + Vite + MUI + TypeScript, mobile-first responsive layouts, PWA, TypeScript throughout, lint/test/typecheck in CI, GPL-3.0 licence, `Makefile` build file, Dependabot, and release-please releases. PRs for web UI changes should include desktop and mobile screenshots.
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Git workflow
+
+- Work on `main` unless you explicitly ask for a branch/worktree.
+- Commit messages end with `Co-Authored-By: Claude Code <noreply@anthropic.com>`
+- Pull request descriptions end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`
