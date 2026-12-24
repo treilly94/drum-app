@@ -2,7 +2,7 @@
 
 A drum-practice app that generates random rhythm patterns as ABC music notation, rendered as sheet music (abcjs) or as flashcards (one random group at a time).
 
-Patterns are selected from five 4-quaver groups (`xxxx`, `zxxx`, `xzxx`, `xxzx`, `xxxz`) where `x` = note and `z` = rest (ABC notation). Each note is randomised across the user-selected drum kits (Kick, Snare, High Tom, Mid Tom, Floor Tom, Hi-Hat, Ride, Crash).
+Patterns are selected from five 4-quaver groups (`xxxx`, `zxxx`, `xzxx`, `xxzx`, `xxxz`) where `x` = note and `z` = rest (ABC notation). Each note is randomised across the user-selected drum kits (Kick, Snare, High Tom, Mid Tom, Floor Tom).
 
 ## Stack
 
