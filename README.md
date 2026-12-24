@@ -49,7 +49,7 @@ The app is a PWA: `manifest.json` (name, short_name, start_url, display: standal
 
 ## Deployment
 
-GitHub Pages: deploys via the `Publish` workflow on release using `peaceiris/actions-gh-pages@v3`, publishing `dist/` to the `gh-pages` branch. The app is served at `https://treilly94.github.io/drum-app/`.
+GitHub Pages: deploys via the `Publish` workflow on release using `peaceiris/actions-gh-pages@v3`, publishing `dist/` to the `gh-pages` branch. The app is served at the custom domain `https://drums.snailhat.com` (add a `CNAME` file containing the domain to serve it from a subdomain).
 
 ## Standards
 
