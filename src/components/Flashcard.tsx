@@ -64,7 +64,7 @@ export default function Flashcard({ settings }: FlashcardProps) {
           }}
         />
         <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center', mt: 1 }}>
-          One random 4-quaver group — tap “Next” for another
+          One random 4-semiquaver group — tap “Next” for another
         </Typography>
       </Card>
       <Button
