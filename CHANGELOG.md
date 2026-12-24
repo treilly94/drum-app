@@ -1,0 +1,28 @@
+# Changelog
+
+## 1.0.0 (2026-12-24)
+
+
+### Features
+
+* added 4/4 to the stave ([281eea5](https://github.com/treilly94/drum-app/commit/281eea50c80c7adee3c1ce4713b0dc98f8e0bf2b)), closes [#9](https://github.com/treilly94/drum-app/issues/9)
+* cymbals ([f00c613](https://github.com/treilly94/drum-app/commit/f00c613f882979e3ddf11abd29411bc81b9e807f))
+* **drums:** remove cymbal kits from drum options ([8b0ade9](https://github.com/treilly94/drum-app/commit/8b0ade9818d51de96eca7ba61d165a9fb28ab7fd))
+* Fixed floor Tom ([9bf9ad6](https://github.com/treilly94/drum-app/commit/9bf9ad62d4c689c24a5b8ad418d0d39199371a99)), closes [#8](https://github.com/treilly94/drum-app/issues/8)
+* multi drum ([fe8b67a](https://github.com/treilly94/drum-app/commit/fe8b67a36c30f4b067d7a821fe55e58c41b27167))
+* multibar ([7e90584](https://github.com/treilly94/drum-app/commit/7e90584f45d1b15d2b64bb4763717ba59e71ca49))
+* preview next shape ([8382695](https://github.com/treilly94/drum-app/commit/83826959892d269eaf0f8f7b15253b0e12042428))
+* settings ([013b38d](https://github.com/treilly94/drum-app/commit/013b38d52e7c5fcea5b2d0271d1ae2a597428527))
+* settings values ([092e418](https://github.com/treilly94/drum-app/commit/092e418e008f9ceba655142f6b285a091328e0e7))
+* shapes to a beat ([9a76c88](https://github.com/treilly94/drum-app/commit/9a76c8838919ee13822c7b2b9871cf4dbd454166))
+* toolbar ([28b35b2](https://github.com/treilly94/drum-app/commit/28b35b281e9ee0e11699d183b31cb276cf8ae201))
+* Vue Init ([f0749c3](https://github.com/treilly94/drum-app/commit/f0749c3a87f88d57ffda1d1c00ccde5adaf7f6f5))
+
+
+### Bug Fixes
+
+* **ci:** grant release-please and pages deploy write permissions ([9423aa0](https://github.com/treilly94/drum-app/commit/9423aa057da7bb247ee06f97fc8b6602565aed8b))
+* **drums:** default to snare only; remove BPM from ABC notation ([24bc3b4](https://github.com/treilly94/drum-app/commit/24bc3b4bb3122ab6317589d6c1e4e0d5ed783425))
+* **rhythms:** spell rests as ABC-native z instead of invalid r ([34ef6e9](https://github.com/treilly94/drum-app/commit/34ef6e9f1ef9ce2808696abea7d82e50a9e2d7e7))
+* **sheet-music:** stretch last staff line to fill page width ([3e12cc0](https://github.com/treilly94/drum-app/commit/3e12cc0f55ccc8d9f046f85dbdcf37528aae9d98))
+* **ui:** remove sheet music title; make sheet music and flashcards fill the page ([98af4ba](https://github.com/treilly94/drum-app/commit/98af4ba28f4401124d4f9e78f60ea6e1b27df08e))
