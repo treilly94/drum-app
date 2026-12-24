@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/treilly94/drum-app/compare/v1.0.0...v1.0.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **ci:** exclude CHANGELOG.md from Biome lint checks ([8d3b5d1](https://github.com/treilly94/drum-app/commit/8d3b5d1ce3dcf70deafe6af2213f2b3a36cecf98))
+* **ci:** switch dependabot ecosystem to bun for bun.lock support ([9d6d202](https://github.com/treilly94/drum-app/commit/9d6d202318f860fc57c3d540e7f3f23772c3a895))
+
 ## 1.0.0 (2026-12-24)
 
 
