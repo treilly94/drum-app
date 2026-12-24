@@ -2,7 +2,7 @@ import type { Settings } from '../types';
 import { DRUMS } from './drums';
 
 /**
- * The five 4-quaver rhythm groups, in ABC notation:
+ * The five 4-semiquaver rhythm groups, in ABC notation:
  * `x` = note (replaced with a random drum) and `z` = rest.
  */
 export const PATTERNS = ['xxxx', 'zxxx', 'xzxx', 'xxzx', 'xxxz'];
@@ -19,27 +19,29 @@ function buildGroup(drumIds: string[]): string {
 }
 
 function abcHeader(): string[] {
-  return ['X:1', 'L:1/8', 'M:4/4', 'K:C clef=perc', 'V: hands, stem=up', '%%stretchlast 1'];
+  return ['X:1', 'L:1/16', 'M:4/4', 'K:C clef=perc', 'V: hands, stem=up', '%%stretchlast 1'];
 }
 
 /**
  * Generate a complete ABC source string for the given settings.
- * Two 4-quaver groups fill a 4/4 bar; an odd group count is padded with rests.
+ * Four 4-semiquaver groups fill a 4/4 bar; an odd group count is padded with rests.
  */
 export function generateMusic(settings: Settings): string {
   const { groups, drumIds } = settings;
   const bars: string[] = [];
 
-  for (let i = 0; i < groups; i += 2) {
-    const first = buildGroup(drumIds);
-    const second = i + 1 < groups ? buildGroup(drumIds) : 'zzzz';
-    bars.push(`| ${first} ${second} |`);
+  for (let i = 0; i < groups; i += 4) {
+    const g1 = buildGroup(drumIds);
+    const g2 = i + 1 < groups ? buildGroup(drumIds) : 'zzzz';
+    const g3 = i + 2 < groups ? buildGroup(drumIds) : 'zzzz';
+    const g4 = i + 3 < groups ? buildGroup(drumIds) : 'zzzz';
+    bars.push(`| ${g1} ${g2} ${g3} ${g4} |`);
   }
 
   return [...abcHeader(), ...bars].join('\n');
 }
 
-/** Generate a single random 4-quaver group for flashcard mode. */
+/** Generate a single random 4-semiquaver group for flashcard mode. */
 export function generateFlashcard(settings: Settings): string {
   const { drumIds } = settings;
   const group = buildGroup(drumIds);
