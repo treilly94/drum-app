@@ -1,18 +1,18 @@
-import type { Settings } from '../types'
-import { DRUMS } from './drums'
+import type { Settings } from '../types';
+import { DRUMS } from './drums';
 
 /** The five 4-quaver rhythm groups: x = note, r = rest. */
-export const PATTERNS = ['xxxx', 'rxxx', 'xrxx', 'xxrx', 'xxxr']
+export const PATTERNS = ['xxxx', 'rxxx', 'xrxx', 'xxrx', 'xxxr'];
 
 function randomItem<T>(items: T[]): T {
-  return items[Math.floor(Math.random() * items.length)]
+  return items[Math.floor(Math.random() * items.length)];
 }
 
 function buildGroup(drumIds: string[]): string {
-  const drums = DRUMS.filter((drum) => drumIds.includes(drum.id))
-  if (drums.length === 0) return 'zzzz'
-  const pickNote = () => randomItem(drums).abc
-  return randomItem(PATTERNS).replace(/x/g, pickNote)
+  const drums = DRUMS.filter((drum) => drumIds.includes(drum.id));
+  if (drums.length === 0) return 'zzzz';
+  const pickNote = () => randomItem(drums).abc;
+  return randomItem(PATTERNS).replace(/x/g, pickNote);
 }
 
 function abcHeader(title: string, bpm: number): string[] {
@@ -24,7 +24,7 @@ function abcHeader(title: string, bpm: number): string[] {
     `Q:1/4=${bpm}`,
     'K:C clef=perc',
     'V: hands, stem=up',
-  ]
+  ];
 }
 
 /**
@@ -32,21 +32,21 @@ function abcHeader(title: string, bpm: number): string[] {
  * Two 4-quaver groups fill a 4/4 bar; an odd group count is padded with rests.
  */
 export function generateMusic(settings: Settings): string {
-  const { bpm, groups, drumIds } = settings
-  const bars: string[] = []
+  const { bpm, groups, drumIds } = settings;
+  const bars: string[] = [];
 
   for (let i = 0; i < groups; i += 2) {
-    const first = buildGroup(drumIds)
-    const second = i + 1 < groups ? buildGroup(drumIds) : 'zzzz'
-    bars.push(`| ${first} ${second} |`)
+    const first = buildGroup(drumIds);
+    const second = i + 1 < groups ? buildGroup(drumIds) : 'zzzz';
+    bars.push(`| ${first} ${second} |`);
   }
 
-  return [...abcHeader('Drum Exercise', bpm), ...bars].join('\n')
+  return [...abcHeader('Drum Exercise', bpm), ...bars].join('\n');
 }
 
 /** Generate a single random 4-quaver group for flashcard mode. */
 export function generateFlashcard(settings: Settings): string {
-  const { bpm, drumIds } = settings
-  const group = buildGroup(drumIds)
-  return [...abcHeader('Drum Flashcard', bpm), `| ${group} |`].join('\n')
+  const { bpm, drumIds } = settings;
+  const group = buildGroup(drumIds);
+  return [...abcHeader('Drum Flashcard', bpm), `| ${group} |`].join('\n');
 }

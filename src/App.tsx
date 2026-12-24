@@ -1,21 +1,21 @@
-import { useState } from 'react'
-import { Box, CssBaseline } from '@mui/material'
-import { ThemeProvider } from '@mui/material/styles'
-import { theme } from './theme/theme'
-import Toolbar from './components/Toolbar'
-import SheetMusic from './components/SheetMusic'
-import Flashcard from './components/Flashcard'
-import type { Settings } from './types'
-import { DEFAULT_SETTINGS } from './composables/drums'
+import { Box, CssBaseline } from '@mui/material';
+import { ThemeProvider } from '@mui/material/styles';
+import { useState } from 'react';
+import Flashcard from './components/Flashcard';
+import SheetMusic from './components/SheetMusic';
+import Toolbar from './components/Toolbar';
+import { DEFAULT_SETTINGS } from './composables/drums';
+import { theme } from './theme/theme';
+import type { Settings } from './types';
 
 export default function App() {
-  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
-  const [playing, setPlaying] = useState(false)
-  const beat = 1
-  const [reloadKey, setReloadKey] = useState(0)
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  const [playing, setPlaying] = useState(false);
+  const beat = 1;
 
-  const togglePlay = () => setPlaying((playing) => !playing)
-  const handleReload = () => setReloadKey((key) => key + 1)
+  const togglePlay = () => setPlaying((playing) => !playing);
+  // New object identity triggers the [settings] effect deps in the output components
+  const handleReload = () => setSettings((prev) => ({ ...prev }));
 
   return (
     <ThemeProvider theme={theme}>
@@ -40,12 +40,12 @@ export default function App() {
           }}
         >
           {settings.mode === 'sheet' ? (
-            <SheetMusic settings={settings} reloadKey={reloadKey} />
+            <SheetMusic settings={settings} />
           ) : (
-            <Flashcard settings={settings} reloadKey={reloadKey} />
+            <Flashcard settings={settings} />
           )}
         </Box>
       </div>
     </ThemeProvider>
-  )
+  );
 }

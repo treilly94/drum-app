@@ -16,9 +16,9 @@ bun run dev        # dev server at http://localhost:3000
 bun run build      # production build -> dist/
 bun run preview    # preview production build
 bun run test       # vitest suite
-bun run lint       # eslint
+bun run lint       # biome check
 bun run typecheck  # tsc --noEmit
-bun run format     # prettier
+bun run format     # biome check --write
 ```
 
 Also available via the `Makefile` (`make dev`, `make build`, `make lint`, `make test`, `make format`, etc.).
@@ -42,15 +42,15 @@ Also available via the `Makefile` (`make dev`, `make build`, `make lint`, `make 
 
 ## Workspace web-ui standards (already applied)
 
-| Area | Standard |
-|---|---|
-| **Framework / Stack** | React + Vite + MUI + TypeScript (see `reference/web-ui.md`) |
-| **Responsive design** | MUI breakpoints; touch targets ≥ 48 px via `sx` minWidth/minHeight |
-| **PWA** | `manifest.json` (vite-plugin-pwa), service worker, `apple-mobile-web-app-*` meta tags, 192/512px icons |
-| **Lint/Test/CI** | ESLint (flat config), Vitest, `tsc --noEmit`, GitHub Actions (lint/test/typecheck), Dependabot, release-please, publish workflow on release |
-| **Deploy** | GitHub Pages (publish workflow on release → `dist`) |
-| **License** | GPL-3.0 (`LICENSE`) |
-| **Build file** | `Makefile` |
+| Area                  | Standard                                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Framework / Stack** | React + Vite + MUI + TypeScript (see `reference/web-ui.md`)                                                                                       |
+| **Responsive design** | MUI breakpoints; touch targets ≥ 48 px via `sx` minWidth/minHeight                                                                                |
+| **PWA**               | `manifest.json` (vite-plugin-pwa), service worker, `apple-mobile-web-app-*` meta tags, 192/512px icons                                            |
+| **Lint/Test/CI**      | Biome (linter + formatter), Vitest, `tsc --noEmit`, GitHub Actions (lint/test/typecheck), Dependabot, release-please, publish workflow on release |
+| **Deploy**            | GitHub Pages (publish workflow on release → `dist`)                                                                                               |
+| **License**           | GPL-3.0 (`LICENSE`)                                                                                                                               |
+| **Build file**        | `Makefile`                                                                                                                                        |
 
 ## Git workflow
 
