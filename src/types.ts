@@ -1,19 +1,19 @@
 export interface Drum {
-  id: string
-  label: string
-  abc: string
+  id: string;
+  label: string;
+  abc: string;
 }
 
-export type Mode = 'sheet' | 'flashcard'
+export type Mode = 'sheet' | 'flashcard';
 
 export interface Settings {
-  bpm: number
-  groups: number
-  mode: Mode
-  drumIds: string[]
+  bpm: number;
+  groups: number;
+  mode: Mode;
+  drumIds: string[];
 }
 
 export interface DrumKit {
-  id: string
-  label: string
+  id: string;
+  label: string;
 }

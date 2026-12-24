@@ -12,13 +12,13 @@ build: ## Production build
 typecheck: ## Type-check the project
 	bun run typecheck
 
-lint: ## Run ESLint
+lint: ## Run Biome check
 	bun run lint
 
 test: ## Run the test suite
 	bun test
 
-format: ## Format source with Prettier
+format: ## Check/format with Biome
 	bun run format
 
 preview: ## Preview the production build

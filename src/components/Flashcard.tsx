@@ -1,25 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
-import { Box, Button, Card, CardContent, Typography } from '@mui/material'
-import { generateFlashcard } from '../composables/generateMusic'
-import { drawMusic } from '../composables/drawMusic'
-import type { Settings } from '../types'
+import { Box, Button, Card, CardContent, Typography } from '@mui/material';
+import { useEffect, useRef } from 'react';
+import { drawMusic } from '../composables/drawMusic';
+import { generateFlashcard } from '../composables/generateMusic';
+import type { Settings } from '../types';
 
 interface FlashcardProps {
-  settings: Settings
-  reloadKey: number
+  settings: Settings;
 }
 
-export default function Flashcard({ settings, reloadKey }: FlashcardProps) {
-  const outputRef = useRef<HTMLDivElement>(null)
-  const [next, setNext] = useState(0)
+export default function Flashcard({ settings }: FlashcardProps) {
+  const outputRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = outputRef.current
-    if (!el) return
-    drawMusic(el, generateFlashcard(settings))
-  }, [settings, reloadKey, next])
+    const el = outputRef.current;
+    if (!el) return;
+    drawMusic(el, generateFlashcard(settings));
+  }, [settings]);
 
-  const handleNext = () => setNext((n) => n + 1)
+  const handleNext = () => {
+    const el = outputRef.current;
+    if (!el) return;
+    drawMusic(el, generateFlashcard(settings));
+  };
 
   return (
     <Box
@@ -47,11 +49,7 @@ export default function Flashcard({ settings, reloadKey }: FlashcardProps) {
               borderRadius: 1,
             }}
           />
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            sx={{ textAlign: 'center', mt: 1 }}
-          >
+          <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center', mt: 1 }}>
             One random 4-quaver group — tap “Next” for another
           </Typography>
         </CardContent>
@@ -66,5 +64,5 @@ export default function Flashcard({ settings, reloadKey }: FlashcardProps) {
         Next
       </Button>
     </Box>
-  )
+  );
 }

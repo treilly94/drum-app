@@ -20,9 +20,9 @@ bun run dev        # dev server at http://localhost:3000
 bun run build      # production build -> dist/
 bun run preview    # preview production build
 bun run test       # vitest suite
-bun run lint       # eslint
+bun run lint       # biome check
 bun run typecheck  # tsc --noEmit
-bun run format     # prettier
+bun run format     # biome check --write
 ```
 
 See `Makefile` for the full target list.

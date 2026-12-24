@@ -1,5 +1,3 @@
-import type { Settings } from '../types'
-import { DRUMS } from '../composables/drums'
 import {
   Box,
   Checkbox,
@@ -11,16 +9,17 @@ import {
   RadioGroup,
   TextField,
   Typography,
-} from '@mui/material'
+} from '@mui/material';
+import { DRUMS } from '../composables/drums';
+import type { Settings as ISettings } from '../types';
 
 interface SettingsProps {
-  settings: Settings
-  onChange: React.Dispatch<React.SetStateAction<Settings>>
+  settings: ISettings;
+  onChange: React.Dispatch<React.SetStateAction<ISettings>>;
 }
 
 export default function Settings({ settings, onChange }: SettingsProps) {
-  const update = (patch: Partial<Settings>) =>
-    onChange((prev) => ({ ...prev, ...patch }))
+  const update = (patch: Partial<ISettings>) => onChange((prev) => ({ ...prev, ...patch }));
 
   const toggleDrum = (id: string) =>
     onChange((prev) => ({
@@ -28,7 +27,7 @@ export default function Settings({ settings, onChange }: SettingsProps) {
       drumIds: prev.drumIds.includes(id)
         ? prev.drumIds.filter((drumId) => drumId !== id)
         : [...prev.drumIds, id],
-    }))
+    }));
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -41,8 +40,8 @@ export default function Settings({ settings, onChange }: SettingsProps) {
           inputProps={{ min: 20, max: 300 }}
           value={settings.bpm}
           onChange={(event) => {
-            const value = Math.max(20, Math.min(300, Number(event.target.value) || 20))
-            update({ bpm: value })
+            const value = Math.max(20, Math.min(300, Number(event.target.value) || 20));
+            update({ bpm: value });
           }}
         />
       </FormControl>
@@ -54,8 +53,8 @@ export default function Settings({ settings, onChange }: SettingsProps) {
           inputProps={{ min: 1, max: 64 }}
           value={settings.groups}
           onChange={(event) => {
-            const value = Math.max(1, Math.min(64, Number(event.target.value) || 1))
-            update({ groups: value })
+            const value = Math.max(1, Math.min(64, Number(event.target.value) || 1));
+            update({ groups: value });
           }}
         />
       </FormControl>
@@ -64,15 +63,11 @@ export default function Settings({ settings, onChange }: SettingsProps) {
         <FormLabel>Mode</FormLabel>
         <RadioGroup
           value={settings.mode}
-          onChange={(event) => update({ mode: event.target.value as Settings['mode'] })}
+          onChange={(event) => update({ mode: event.target.value as ISettings['mode'] })}
           row
         >
           <FormControlLabel value="sheet" control={<Radio size="small" />} label="Sheet Music" />
-          <FormControlLabel
-            value="flashcard"
-            control={<Radio size="small" />}
-            label="Flashcards"
-          />
+          <FormControlLabel value="flashcard" control={<Radio size="small" />} label="Flashcards" />
         </RadioGroup>
       </FormControl>
 
@@ -100,5 +95,5 @@ export default function Settings({ settings, onChange }: SettingsProps) {
         </FormControl>
       </Box>
     </Box>
-  )
+  );
 }

@@ -1,22 +1,21 @@
-import { useEffect, useRef } from 'react'
-import { Box } from '@mui/material'
-import { generateMusic } from '../composables/generateMusic'
-import { drawMusic } from '../composables/drawMusic'
-import type { Settings } from '../types'
+import { Box } from '@mui/material';
+import { useEffect, useRef } from 'react';
+import { drawMusic } from '../composables/drawMusic';
+import { generateMusic } from '../composables/generateMusic';
+import type { Settings } from '../types';
 
 interface SheetMusicProps {
-  settings: Settings
-  reloadKey: number
+  settings: Settings;
 }
 
-export default function SheetMusic({ settings, reloadKey }: SheetMusicProps) {
-  const outputRef = useRef<HTMLDivElement>(null)
+export default function SheetMusic({ settings }: SheetMusicProps) {
+  const outputRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = outputRef.current
-    if (!el) return
-    drawMusic(el, generateMusic(settings))
-  }, [settings, reloadKey])
+    const el = outputRef.current;
+    if (!el) return;
+    drawMusic(el, generateMusic(settings));
+  }, [settings]);
 
   return (
     <Box
@@ -38,5 +37,5 @@ export default function SheetMusic({ settings, reloadKey }: SheetMusicProps) {
         overflowX: 'auto',
       }}
     />
-  )
+  );
 }
