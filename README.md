@@ -45,11 +45,11 @@ The app is a PWA: `manifest.json` (name, short_name, start_url, display: standal
 ## CI / Release
 
 - GitHub Actions runs lint, typecheck, and tests on every PR and push to `main`.
-- `release-please` handles versioning/changelog/releases on push to `main`; publishing a release triggers deployment to Firebase Hosting (`bun run build` → `dist`).
+- `release-please` handles versioning/changelog/releases on push to `main`; publishing a release triggers deployment to GitHub Pages (`bun run build` → `dist`).
 
 ## Deployment
 
-Firebase Hosting: `firebase.json` / `.firebaserc` are configured. Deploy with `firebase deploy --only hosting` after setting `FIREBASE_TOKEN` in CI secrets.
+GitHub Pages: deploys via the `Publish` workflow on release using `peaceiris/actions-gh-pages@v3`, publishing `dist/` to the `gh-pages` branch. The app is served at `https://treilly94.github.io/drum-app/`.
 
 ## Standards
 
