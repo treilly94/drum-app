@@ -19,7 +19,7 @@ function buildGroup(drumIds: string[]): string {
 }
 
 function abcHeader(): string[] {
-  return ['X:1', 'L:1/8', 'M:4/4', 'K:C clef=perc', 'V: hands, stem=up'];
+  return ['X:1', 'L:1/8', 'M:4/4', 'K:C clef=perc', 'V: hands, stem=up', '%%stretchlast 1'];
 }
 
 /**
