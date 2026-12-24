@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/treilly94/drum-app/compare/v1.0.2...v1.1.0) (2026-12-24)
+
+
+### Features
+
+* increase default groups from 8 to 16 ([b0d9ac3](https://github.com/treilly94/drum-app/commit/b0d9ac310d64ddf3b6e1cd9c142a94fbb66c4cfa))
+* update drum app to use semiquavers (sixteenth notes) ([5018afc](https://github.com/treilly94/drum-app/commit/5018afcea220c8e114190eea07a2bb0ebe795255))
+
 ## [1.0.2](https://github.com/treilly94/drum-app/compare/v1.0.1...v1.0.2) (2026-12-24)
 
 
