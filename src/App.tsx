@@ -20,7 +20,7 @@ export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <div style={{ minHeight: '100vh' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <Toolbar
           settings={settings}
           setSettings={setSettings}
@@ -33,10 +33,11 @@ export default function App() {
           component="main"
           sx={{
             flexGrow: 1,
-            p: 2,
+            p: 1,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
           {settings.mode === 'sheet' ? (

@@ -29,11 +29,10 @@ export default function SheetMusic({ settings }: SheetMusicProps) {
         alignItems: 'center',
         justifyContent: 'center',
         bgcolor: 'background.paper',
-        p: 1,
         borderRadius: 2,
         width: '100%',
-        maxWidth: 800,
-        minHeight: 320,
+        height: '100%',
+        minHeight: 0,
         overflowX: 'auto',
       }}
     />

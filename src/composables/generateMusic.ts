@@ -18,16 +18,8 @@ function buildGroup(drumIds: string[]): string {
   return randomItem(PATTERNS).replace(/x/g, pickNote);
 }
 
-function abcHeader(title: string, bpm: number): string[] {
-  return [
-    'X:1',
-    `T:${title}`,
-    'L:1/8',
-    'M:4/4',
-    `Q:1/4=${bpm}`,
-    'K:C clef=perc',
-    'V: hands, stem=up',
-  ];
+function abcHeader(bpm: number): string[] {
+  return ['X:1', 'L:1/8', 'M:4/4', `Q:1/4=${bpm}`, 'K:C clef=perc', 'V: hands, stem=up'];
 }
 
 /**
@@ -44,12 +36,12 @@ export function generateMusic(settings: Settings): string {
     bars.push(`| ${first} ${second} |`);
   }
 
-  return [...abcHeader('Drum Exercise', bpm), ...bars].join('\n');
+  return [...abcHeader(bpm), ...bars].join('\n');
 }
 
 /** Generate a single random 4-quaver group for flashcard mode. */
 export function generateFlashcard(settings: Settings): string {
   const { bpm, drumIds } = settings;
   const group = buildGroup(drumIds);
-  return [...abcHeader('Drum Flashcard', bpm), `| ${group} |`].join('\n');
+  return [...abcHeader(bpm), `| ${group} |`].join('\n');
 }
