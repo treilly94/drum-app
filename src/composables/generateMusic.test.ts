@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { generateMusic } from './generateMusic';
 
 describe('generateMusic', () => {
-  it('produces a valid ABC header with the requested BPM', () => {
+  it('produces a valid ABC header without a tempo', () => {
     const abc = generateMusic({
       bpm: 72,
       groups: 4,
@@ -11,7 +11,7 @@ describe('generateMusic', () => {
     });
 
     expect(abc).toContain('X:1');
-    expect(abc).toContain('Q:1/4=72');
+    expect(abc).not.toContain('Q:');
     expect(abc).toContain('K:C clef=perc');
   });
 
