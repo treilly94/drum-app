@@ -15,7 +15,7 @@ describe('generateMusic', () => {
     expect(abc).toContain('K:C clef=perc');
   });
 
-  it('emits two groups per 4/4 bar and pads an odd group count with rests', () => {
+  it('emits four groups per 4/4 bar and pads an odd group count with rests', () => {
     const abc = generateMusic({
       bpm: 60,
       groups: 5,
@@ -23,9 +23,9 @@ describe('generateMusic', () => {
       drumIds: ['snare'],
     });
 
-    // Five groups => three bars (two full bars + one padded bar)
+    // Five groups => two bars (one full bar of 4 groups + one padded bar with 1 group and 3 rests)
     const bars = abc.split('\n').filter((line) => line.startsWith('|') && line.endsWith('|'));
-    expect(bars).toHaveLength(3);
+    expect(bars).toHaveLength(2);
 
     const lastBar = bars[bars.length - 1];
     expect(lastBar).toContain('zzzz');
