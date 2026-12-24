@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/treilly94/drum-app/compare/v1.0.1...v1.0.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **build:** pin @vitejs/plugin-react to ^4.7.0 for vite@6 compat ([#45](https://github.com/treilly94/drum-app/issues/45)) ([b5ab028](https://github.com/treilly94/drum-app/commit/b5ab02831a4e89a504197f243056e5efae3b706f))
+
 ## [1.0.1](https://github.com/treilly94/drum-app/compare/v1.0.0...v1.0.1) (2026-12-24)
 
 
