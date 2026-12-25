@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/treilly94/drum-app/compare/v1.1.0...v1.2.0) (2026-12-25)
+
+
+### Features
+
+* **toolbar:** move sheet music/flashcards toggle from settings to toolbar ([828225f](https://github.com/treilly94/drum-app/commit/828225f6ee7830f2024a825df385be7621660eab))
+
 ## [1.1.0](https://github.com/treilly94/drum-app/compare/v1.0.2...v1.1.0) (2026-12-24)
 
 
