@@ -44,8 +44,8 @@ The app is a PWA: `manifest.json` (name, short_name, start_url, display: standal
 
 ## CI / Release
 
-- GitHub Actions runs lint, typecheck, and tests on every PR and push to `main`.
-- `release-please` handles versioning/changelog/releases on push to `main`; publishing a release triggers deployment to GitHub Pages (`bun run build` → `dist`).
+- GitHub Actions runs lint, tests and `bun audit` in parallel on every PR and push to `main` (via the reusable [bun-pr-checks](https://github.com/treilly94/gh-actions) workflow), plus a local typecheck job.
+- `release-please` handles versioning/changelog/releases on push to `main` (via the reusable [release-gh-pages](https://github.com/treilly94/gh-actions) workflow); publishing a release triggers deployment to GitHub Pages (`bun run build` → `dist`).
 
 ## Deployment
 

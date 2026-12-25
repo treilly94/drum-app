@@ -47,7 +47,7 @@ Also available via the `Makefile` (`make dev`, `make build`, `make lint`, `make 
 | **Framework / Stack** | React + Vite + MUI + TypeScript (see `reference/web-ui.md`)                                                                                       |
 | **Responsive design** | MUI breakpoints; touch targets ≥ 48 px via `sx` minWidth/minHeight                                                                                |
 | **PWA**               | `manifest.json` (vite-plugin-pwa), service worker, `apple-mobile-web-app-*` meta tags, 192/512px icons                                            |
-| **Lint/Test/CI**      | Biome (linter + formatter), Vitest, `tsc --noEmit`, GitHub Actions (lint/test/typecheck), Dependabot, release-please, publish workflow on release |
+| **Lint/Test/CI**      | Biome (linter + formatter), Vitest, `tsc --noEmit`, GitHub Actions (lint/tests/typecheck/audit via reusable workflow [bun-pr-checks](https://github.com/treilly94/gh-actions) + local typecheck job), Dependabot, release-please, publish workflow on release |
 | **Deploy**            | GitHub Pages (publish workflow on release → `dist`)                                                                                               |
 | **License**           | GPL-3.0 (`LICENSE`)                                                                                                                               |
 | **Build file**        | `Makefile`                                                                                                                                        |
