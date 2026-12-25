@@ -38,7 +38,7 @@ export default function Settings({ settings, onChange }: SettingsProps) {
         <FormLabel>BPM</FormLabel>
         <TextField
           type="number"
-          inputProps={{ min: 20, max: 300 }}
+          slotProps={{ htmlInput: { min: 20, max: 300 } }}
           value={settings.bpm}
           onChange={(event) => {
             const value = Math.max(20, Math.min(300, Number(event.target.value) || 20));
@@ -51,7 +51,7 @@ export default function Settings({ settings, onChange }: SettingsProps) {
         <FormLabel>Bars (groups)</FormLabel>
         <TextField
           type="number"
-          inputProps={{ min: 1, max: 64 }}
+          slotProps={{ htmlInput: { min: 1, max: 64 } }}
           value={settings.groups}
           onChange={(event) => {
             const value = Math.max(1, Math.min(64, Number(event.target.value) || 1));
@@ -65,7 +65,7 @@ export default function Settings({ settings, onChange }: SettingsProps) {
           <FormLabel component="legend">Drum kits</FormLabel>
           <Grid container spacing={1}>
             {DRUMS.map((drum) => (
-              <Grid item xs={6} md={3} key={drum.id}>
+              <Grid size={{ xs: 6, md: 3 }} key={drum.id}>
                 <FormControlLabel
                   control={
                     <Checkbox
