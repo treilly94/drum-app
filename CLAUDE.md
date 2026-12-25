@@ -42,19 +42,22 @@ Also available via the `Makefile` (`make dev`, `make build`, `make lint`, `make 
 
 ## Workspace web-ui standards (already applied)
 
-| Area                  | Standard                                                                                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Framework / Stack** | React + Vite + MUI + TypeScript (see `reference/web-ui.md`)                                                                                       |
-| **Responsive design** | MUI breakpoints; touch targets ≥ 48 px via `sx` minWidth/minHeight                                                                                |
-| **PWA**               | `manifest.json` (vite-plugin-pwa), service worker, `apple-mobile-web-app-*` meta tags, 192/512px icons                                            |
-| **Lint/Test/CI**      | Biome (linter + formatter), Vitest, `tsc --noEmit`, GitHub Actions (lint/tests/typecheck/audit via reusable workflow [bun-pr-checks](https://github.com/treilly94/gh-actions) + local typecheck job), Dependabot, release-please, publish workflow on release |
-| **Deploy**            | GitHub Pages (publish workflow on release → `dist`)                                                                                               |
-| **License**           | GPL-3.0 (`LICENSE`)                                                                                                                               |
-| **Build file**        | `Makefile`                                                                                                                                        |
+| Area                  | Standard                                                                                                                                                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Framework / Stack** | React + Vite + MUI + TypeScript (see `reference/web-ui.md`)                                                                                                                                                                             |
+| **Responsive design** | MUI breakpoints; touch targets ≥ 48 px via `sx` minWidth/minHeight                                                                                                                                                                      |
+| **PWA**               | `manifest.json` (vite-plugin-pwa), service worker, `apple-mobile-web-app-*` meta tags, 192/512px icons                                                                                                                                  |
+| **Lint/Test/CI**      | Biome (linter + formatter), Vitest, `tsc --noEmit`, GitHub Actions (lint/tests/typecheck/audit via reusable workflow [bun-pr-checks](https://github.com/treilly94/gh-actions)), Dependabot, release-please, publish workflow on release |
+| **Deploy**            | GitHub Pages (publish workflow on release → `dist`)                                                                                                                                                                                     |
+| **License**           | GPL-3.0 (`LICENSE`)                                                                                                                                                                                                                     |
+| **Build file**        | `Makefile`                                                                                                                                                                                                                              |
 
 ## Git workflow
 
-- Work on the `main` branch unless the user explicitly requests a branch or worktree.
+- **Work on a branch, merge to `main`**: All new work is done on a descriptive branch (e.g., `feat/short-description`, `fix/short-description`, `chore/short-description`). Push the branch; GitHub Actions runs CI checks (lint, unit tests, `bun audit`, typecheck) on the PR/branch.
+
+- Once checks pass and the PR is approved, merge to `main` to trigger the release-please and GitHub Pages deploy pipeline.
+
 - End git commit messages with:
   `Co-Authored-By: Claude Code <noreply@anthropic.com>`
 - End pull request descriptions with:
