@@ -11,7 +11,7 @@ import type { Settings } from './types';
 export default function App() {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [playing, setPlaying] = useState(false);
-  const beat = 1;
+  const beat = settings.mode === 'sheet' ? settings.bpm : settings.cardSeconds;
 
   const togglePlay = () => setPlaying((playing) => !playing);
   // New object identity triggers the [settings] effect deps in the output components

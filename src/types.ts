@@ -8,10 +8,11 @@ export type Mode = 'sheet' | 'flashcard';
 
 export interface Settings {
   bpm: number;
-  groups: number;
+  bars: number;
   mode: Mode;
   drumIds: string[];
   sticking: boolean;
+  cardSeconds: number;
 }
 
 export interface DrumKit {
