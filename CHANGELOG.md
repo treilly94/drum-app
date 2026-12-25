@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.0](https://github.com/treilly94/drum-app/compare/v1.2.0...v1.3.0) (2026-12-25)
+
+
+### Features
+
+* **app:** add sticking (R/L hand indicators) — toggle + colour-annotated annotations ([97a9c70](https://github.com/treilly94/drum-app/commit/97a9c704fb42dd1ef66a64e3a8a5096af3a78bbe))
+
+
+### Bug Fixes
+
+* align @mui/material with @mui/icons-material [@9](https://github.com/9).6.0 peer dependency ([feb57d5](https://github.com/treilly94/drum-app/commit/feb57d57ecdeb60ecddaede9f5745b1ea52cc75a))
+* bump dev deps to clear audit vulns; migrate Settings to TS 7 / MUI v9 APIs ([00ad367](https://github.com/treilly94/drum-app/commit/00ad367dc4e7de533818f06aa1be04585290e406))
+
 ## [1.2.0](https://github.com/treilly94/drum-app/compare/v1.1.0...v1.2.0) (2026-12-25)
 
 
