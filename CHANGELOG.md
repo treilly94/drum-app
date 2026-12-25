@@ -1,5 +1,40 @@
 # Changelog
 
+## [1.3.0](https://github.com/treilly94/drum-app/compare/v1.2.0...v1.3.0) (2026-12-25)
+
+
+### Features
+
+* **app:** add sticking (R/L hand indicators) — toggle + colour-annotated annotations ([97a9c70](https://github.com/treilly94/drum-app/commit/97a9c704fb42dd1ef66a64e3a8a5096af3a78bbe))
+
+
+### Bug Fixes
+
+* align @mui/material with @mui/icons-material [@9](https://github.com/9).6.0 peer dependency ([feb57d5](https://github.com/treilly94/drum-app/commit/feb57d57ecdeb60ecddaede9f5745b1ea52cc75a))
+* bump dev deps to clear audit vulns; migrate Settings to TS 7 / MUI v9 APIs ([00ad367](https://github.com/treilly94/drum-app/commit/00ad367dc4e7de533818f06aa1be04585290e406))
+
+## [1.2.0](https://github.com/treilly94/drum-app/compare/v1.1.0...v1.2.0) (2026-12-25)
+
+
+### Features
+
+* **toolbar:** move sheet music/flashcards toggle from settings to toolbar ([828225f](https://github.com/treilly94/drum-app/commit/828225f6ee7830f2024a825df385be7621660eab))
+
+## [1.1.0](https://github.com/treilly94/drum-app/compare/v1.0.2...v1.1.0) (2026-12-24)
+
+
+### Features
+
+* increase default groups from 8 to 16 ([b0d9ac3](https://github.com/treilly94/drum-app/commit/b0d9ac310d64ddf3b6e1cd9c142a94fbb66c4cfa))
+* update drum app to use semiquavers (sixteenth notes) ([5018afc](https://github.com/treilly94/drum-app/commit/5018afcea220c8e114190eea07a2bb0ebe795255))
+
+## [1.0.2](https://github.com/treilly94/drum-app/compare/v1.0.1...v1.0.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **build:** pin @vitejs/plugin-react to ^4.7.0 for vite@6 compat ([#45](https://github.com/treilly94/drum-app/issues/45)) ([b5ab028](https://github.com/treilly94/drum-app/commit/b5ab02831a4e89a504197f243056e5efae3b706f))
+
 ## [1.0.1](https://github.com/treilly94/drum-app/compare/v1.0.0...v1.0.1) (2026-12-24)
 
 

@@ -15,7 +15,8 @@ export const DEFAULT_DRUM_IDS = ['snare'];
 
 export const DEFAULT_SETTINGS: Settings = {
   bpm: 60,
-  groups: 8,
+  groups: 16,
   mode: 'sheet',
   drumIds: DEFAULT_DRUM_IDS,
+  sticking: true,
 };
