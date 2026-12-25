@@ -5,8 +5,6 @@ import {
   FormControlLabel,
   FormLabel,
   Grid,
-  Radio,
-  RadioGroup,
   TextField,
   Typography,
 } from '@mui/material';
@@ -57,18 +55,6 @@ export default function Settings({ settings, onChange }: SettingsProps) {
             update({ groups: value });
           }}
         />
-      </FormControl>
-
-      <FormControl fullWidth sx={{ mb: 1 }}>
-        <FormLabel>Mode</FormLabel>
-        <RadioGroup
-          value={settings.mode}
-          onChange={(event) => update({ mode: event.target.value as ISettings['mode'] })}
-          row
-        >
-          <FormControlLabel value="sheet" control={<Radio size="small" />} label="Sheet Music" />
-          <FormControlLabel value="flashcard" control={<Radio size="small" />} label="Flashcards" />
-        </RadioGroup>
       </FormControl>
 
       <Box sx={{ borderTop: 1, borderColor: 'divider', pt: 1 }}>
