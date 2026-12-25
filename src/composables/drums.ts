@@ -18,4 +18,5 @@ export const DEFAULT_SETTINGS: Settings = {
   groups: 16,
   mode: 'sheet',
   drumIds: DEFAULT_DRUM_IDS,
+  sticking: true,
 };

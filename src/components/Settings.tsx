@@ -5,6 +5,7 @@ import {
   FormControlLabel,
   FormLabel,
   Grid,
+  Switch,
   TextField,
   Typography,
 } from '@mui/material';
@@ -26,6 +27,8 @@ export default function Settings({ settings, onChange }: SettingsProps) {
         ? prev.drumIds.filter((drumId) => drumId !== id)
         : [...prev.drumIds, id],
     }));
+
+  const toggleSticking = () => onChange((prev) => ({ ...prev, sticking: !prev.sticking }));
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -78,6 +81,15 @@ export default function Settings({ settings, onChange }: SettingsProps) {
               </Grid>
             ))}
           </Grid>
+        </FormControl>
+
+        <FormControl component="fieldset">
+          <FormLabel component="legend">Sticking</FormLabel>
+          <FormControlLabel
+            control={<Switch checked={settings.sticking} onChange={toggleSticking} />}
+            label="R/L hand indicators"
+            labelPlacement="top"
+          />
         </FormControl>
       </Box>
     </Box>
