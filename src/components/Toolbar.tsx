@@ -64,9 +64,11 @@ export default function Toolbar({
             </Typography>
           </Box>
 
-          <IconButton size="large" color="inherit" onClick={onReload} aria-label="Reload music">
-            <Refresh fontSize="large" />
-          </IconButton>
+          {settings.mode !== 'flashcard' && (
+            <IconButton size="large" color="inherit" onClick={onReload} aria-label="Reload music">
+              <Refresh fontSize="large" />
+            </IconButton>
+          )}
 
           <ToggleButtonGroup
             exclusive

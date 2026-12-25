@@ -36,21 +36,21 @@ function abcHeader(): string[] {
 
 /**
  * Generate a complete ABC source string for the given settings.
- * Four 4-semiquaver groups fill a 4/4 bar; an odd group count is padded with rests.
+ * `bars` counts complete 4/4 bars; each bar is filled with four 4-semiquaver groups.
  */
 export function generateMusic(settings: Settings): string {
-  const { groups, drumIds, sticking } = settings;
-  const bars: string[] = [];
+  const { bars, drumIds, sticking } = settings;
+  const barLines: string[] = [];
 
-  for (let i = 0; i < groups; i += 4) {
+  for (let i = 0; i < bars; i++) {
     const g1 = buildGroup(drumIds, sticking);
-    const g2 = i + 1 < groups ? buildGroup(drumIds, sticking) : buildGroup([], sticking);
-    const g3 = i + 2 < groups ? buildGroup(drumIds, sticking) : buildGroup([], sticking);
-    const g4 = i + 3 < groups ? buildGroup(drumIds, sticking) : buildGroup([], sticking);
-    bars.push(`| ${g1} ${g2} ${g3} ${g4} |`);
+    const g2 = buildGroup(drumIds, sticking);
+    const g3 = buildGroup(drumIds, sticking);
+    const g4 = buildGroup(drumIds, sticking);
+    barLines.push(`| ${g1} ${g2} ${g3} ${g4} |`);
   }
 
-  return [...abcHeader(), ...bars].join('\n');
+  return [...abcHeader(), ...barLines].join('\n');
 }
 
 /** Generate a single random 4-semiquaver group for flashcard mode. */

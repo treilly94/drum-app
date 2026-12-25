@@ -1,14 +1,4 @@
-import {
-  Box,
-  Checkbox,
-  FormControl,
-  FormControlLabel,
-  FormLabel,
-  Grid,
-  Switch,
-  TextField,
-  Typography,
-} from '@mui/material';
+import { Box, Button, FormControl, FormLabel, Switch, TextField, Typography } from '@mui/material';
 import { DRUMS } from '../composables/drums';
 import type { Settings as ISettings } from '../types';
 
@@ -30,66 +20,79 @@ export default function Settings({ settings, onChange }: SettingsProps) {
 
   const toggleSticking = () => onChange((prev) => ({ ...prev, sticking: !prev.sticking }));
 
+  const isSheet = settings.mode === 'sheet';
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       <Typography variant="h6">Settings</Typography>
 
-      <FormControl fullWidth>
-        <FormLabel>BPM</FormLabel>
-        <TextField
-          type="number"
-          slotProps={{ htmlInput: { min: 20, max: 300 } }}
-          value={settings.bpm}
-          onChange={(event) => {
-            const value = Math.max(20, Math.min(300, Number(event.target.value) || 20));
-            update({ bpm: value });
-          }}
-        />
-      </FormControl>
+      {isSheet ? (
+        <>
+          <FormControl fullWidth>
+            <FormLabel>BPM</FormLabel>
+            <TextField
+              type="number"
+              slotProps={{ htmlInput: { min: 20, max: 300 } }}
+              value={settings.bpm}
+              onChange={(event) => {
+                const value = Math.max(20, Math.min(300, Number(event.target.value) || 20));
+                update({ bpm: value });
+              }}
+            />
+          </FormControl>
 
-      <FormControl fullWidth>
-        <FormLabel>Bars (groups)</FormLabel>
-        <TextField
-          type="number"
-          slotProps={{ htmlInput: { min: 1, max: 64 } }}
-          value={settings.groups}
-          onChange={(event) => {
-            const value = Math.max(1, Math.min(64, Number(event.target.value) || 1));
-            update({ groups: value });
-          }}
-        />
-      </FormControl>
+          <FormControl fullWidth>
+            <FormLabel>Bars</FormLabel>
+            <TextField
+              type="number"
+              slotProps={{ htmlInput: { min: 1, max: 64 } }}
+              value={settings.bars}
+              onChange={(event) => {
+                const value = Math.max(1, Math.min(64, Number(event.target.value) || 1));
+                update({ bars: value });
+              }}
+            />
+          </FormControl>
+        </>
+      ) : (
+        <FormControl fullWidth>
+          <FormLabel>Seconds per card</FormLabel>
+          <TextField
+            type="number"
+            slotProps={{ htmlInput: { min: 1, max: 10 } }}
+            value={settings.cardSeconds}
+            onChange={(event) => {
+              const value = Math.max(1, Math.min(10, Number(event.target.value) || 1));
+              update({ cardSeconds: value });
+            }}
+          />
+        </FormControl>
+      )}
 
       <Box sx={{ borderTop: 1, borderColor: 'divider', pt: 1 }}>
         <FormControl component="fieldset">
           <FormLabel component="legend">Drum kits</FormLabel>
-          <Grid container spacing={1}>
-            {DRUMS.map((drum) => (
-              <Grid size={{ xs: 6, md: 3 }} key={drum.id}>
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      checked={settings.drumIds.includes(drum.id)}
-                      onChange={() => toggleDrum(drum.id)}
-                      size="small"
-                      sx={{ minWidth: 48, minHeight: 48 }}
-                    />
-                  }
-                  label={drum.label}
-                  labelPlacement="top"
-                />
-              </Grid>
-            ))}
-          </Grid>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+            {DRUMS.map((drum) => {
+              const selected = settings.drumIds.includes(drum.id);
+              return (
+                <Button
+                  key={drum.id}
+                  size="small"
+                  onClick={() => toggleDrum(drum.id)}
+                  variant={selected ? 'contained' : 'outlined'}
+                  sx={{ minWidth: 48, minHeight: 48, px: 2 }}
+                >
+                  {drum.label}
+                </Button>
+              );
+            })}
+          </Box>
         </FormControl>
 
         <FormControl component="fieldset">
           <FormLabel component="legend">Sticking</FormLabel>
-          <FormControlLabel
-            control={<Switch checked={settings.sticking} onChange={toggleSticking} />}
-            label="R/L hand indicators"
-            labelPlacement="top"
-          />
+          <Switch checked={settings.sticking} onChange={toggleSticking} />
         </FormControl>
       </Box>
     </Box>

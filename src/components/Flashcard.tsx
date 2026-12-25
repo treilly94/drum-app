@@ -1,5 +1,5 @@
 import { Box, Button, Card, Typography } from '@mui/material';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { drawMusic } from '../composables/drawMusic';
 import { generateFlashcard } from '../composables/generateMusic';
 import type { Settings } from '../types';
@@ -11,16 +11,29 @@ interface FlashcardProps {
 export default function Flashcard({ settings }: FlashcardProps) {
   const outputRef = useRef<HTMLDivElement>(null);
 
+  // The current card's ABC source; regenerating it re-renders the notation.
+  const [card, setCard] = useState(() => generateFlashcard(settings));
+
+  useEffect(() => {
+    setCard(generateFlashcard(settings));
+  }, [settings]);
+
   useEffect(() => {
     const el = outputRef.current;
     if (!el) return;
-    drawMusic(el, generateFlashcard(settings));
-  }, [settings]);
+    drawMusic(el, card);
+  }, [card]);
+
+  // Auto-advance: move to the next card after settings.cardSeconds seconds.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setCard(generateFlashcard(settings));
+    }, settings.cardSeconds * 1000);
+    return () => window.clearTimeout(id);
+  }, [settings.cardSeconds, settings]);
 
   const handleNext = () => {
-    const el = outputRef.current;
-    if (!el) return;
-    drawMusic(el, generateFlashcard(settings));
+    setCard(generateFlashcard(settings));
   };
 
   return (
@@ -38,7 +51,7 @@ export default function Flashcard({ settings }: FlashcardProps) {
       <Card
         sx={{
           width: '100%',
-          maxWidth: '100%',
+          maxWidth: 'min(100%, 420px)',
           minHeight: 0,
           flex: 1,
           bgcolor: 'background.paper',
@@ -55,7 +68,8 @@ export default function Flashcard({ settings }: FlashcardProps) {
           id="flashcard-output"
           sx={{
             width: '100%',
-            maxHeight: '100%',
+            flex: 1,
+            minHeight: '45vh',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
