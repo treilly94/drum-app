@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/treilly94/drum-app/compare/v1.3.0...v1.4.0) (2026-12-25)
+
+
+### Features
+
+* **drum-app:** tie BPM/bars to sheet mode; bars count complete bars ([#52](https://github.com/treilly94/drum-app/issues/52)) ([54ffcfe](https://github.com/treilly94/drum-app/commit/54ffcfe28c06e8fc4764340687a43a8587860ec6))
+
 ## [1.3.0](https://github.com/treilly94/drum-app/compare/v1.2.0...v1.3.0) (2026-12-25)
 
 
