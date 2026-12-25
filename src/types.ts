@@ -11,6 +11,7 @@ export interface Settings {
   groups: number;
   mode: Mode;
   drumIds: string[];
+  sticking: boolean;
 }
 
 export interface DrumKit {

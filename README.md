@@ -2,7 +2,7 @@
 
 A drum-practice app that generates random rhythm patterns as ABC music notation, rendered as sheet music (abcjs) or as flashcards (one random group at a time).
 
-Patterns are selected from five 4-quaver groups (`xxxx`, `zxxx`, `xzxx`, `xxzx`, `xxxz`) where `x` = note and `z` = rest (ABC notation). Each note is randomised across the user-selected drum kits (Kick, Snare, High Tom, Mid Tom, Floor Tom).
+Patterns are selected from five 4-semiquaver groups (`xxxx`, `zxxx`, `xzxx`, `xxzx`, `xxxz`) where `x` = note and `z` = rest (ABC notation). Each note is randomised across the user-selected drum kits (Kick, Snare, High Tom, Mid Tom, Floor Tom).
 
 ## Stack
 
@@ -33,9 +33,9 @@ See `Makefile` for the full target list.
 - `src/components/Toolbar.tsx` — play/pause toggle, beat display, reload button, settings popover
 - `src/components/Settings.tsx` — BPM, bars (groups), mode selector (Sheet Music / Flashcards), drum-kit checkboxes
 - `src/components/SheetMusic.tsx` — renders ABC into the `#output` div via abcjs whenever settings change (deep watch via `useEffect`)
-- `src/components/Flashcard.tsx` — one random 4-quaver group at a time; "Next" draws a fresh random group
+- `src/components/Flashcard.tsx` — one random 4-semiquaver group at a time; "Next" draws a fresh random group
 - `src/composables/drums.ts` — drum definitions + default settings
-- `src/composables/generateMusic.ts` — `generateMusic(settings)` returns a complete ABC string; two groups per 4/4 bar, odd counts padded with rests
+- `src/composables/generateMusic.ts` — `generateMusic(settings)` returns a complete ABC string; four groups per 4/4 bar, odd counts padded with rests
 - `src/composables/drawMusic.ts` — `drawMusic(el, abc)` accepts an `HTMLElement` or selector and renders ABC into it
 
 ## PWA
@@ -44,8 +44,8 @@ The app is a PWA: `manifest.json` (name, short_name, start_url, display: standal
 
 ## CI / Release
 
-- GitHub Actions runs lint, typecheck, and tests on every PR and push to `main`.
-- `release-please` handles versioning/changelog/releases on push to `main`; publishing a release triggers deployment to GitHub Pages (`bun run build` → `dist`).
+- GitHub Actions runs lint, tests and `bun audit` in parallel on every PR and push to `main` (via the reusable [bun-pr-checks](https://github.com/treilly94/gh-actions) workflow), plus a local typecheck job.
+- `release-please` handles versioning/changelog/releases on push to `main` (via the reusable [release-gh-pages](https://github.com/treilly94/gh-actions) workflow); publishing a release triggers deployment to GitHub Pages (`bun run build` → `dist`).
 
 ## Deployment
 
